@@ -1,0 +1,12 @@
+{
+  "user_type": "訪客",
+  "ip_address": "220.130.139.12",
+  "login_time": "2025-07-31 15:36:17",
+  "user_group": "訪客",
+  "permissions": {
+    "can_download": true,
+    "can_print": true,
+    "can_apply": true,
+    "can_feedback": true
+  }
+}

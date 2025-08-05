@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國史館臺灣文獻館典藏管理系統</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.6.2/css/font-awesome.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="system_main_area">
+        <div class="system_display_area">
+            <!-- 系統內容 -->
+            <div class="display_block">
+                
+                <!-- 左側資訊區域 -->
+                <div class="display_meta_area" id="Project_Mode_Meta">
+                    
+                    <!-- 用戶資訊 -->
+                    <div class="func_block" id="user_account">
+                        <h1>
+                            <span class="iconv"><i class="fa fa-user" aria-hidden="true"></i></span> 
+                            <span class="signin" id="user_info">載入中...</span>
+                        </h1>
+                        <div class="login_info">
+                            <div class="login_time"><label id="login_time">登入時間：載入中...</label></div>
+                            <div class="user_group"><label id="user_group">所屬群組：載入中...</label></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 功能按鈕 -->
+                    <div class="user_tool">
+                        <a class="button application" id="act_data_apply"> 
+                            <span class="mark">
+                                <i class="fa fa-calendar-check-o" aria-hidden="true"></i>
+                                <i class="fa fa-calendar-o" aria-hidden="true"></i>
+                            </span> 
+                            <span class="word">應用申請</span>
+                        </a>
+                        
+                        <a class="button print" id="act_meta_print"> 
+                            <span class="mark"><i class="fa fa-print" aria-hidden="true"></i></span> 
+                            <span class="word">列印資料</span>
+                        </a>
+                    </div>
+                    
+                    <!-- 文檔資訊表格 -->
+                    <div class="browse_member">
+                        <div class="browse_member_content" id="meta_area">
+                            <table class="meta_table" id="metadata_table">
+                                <tbody>
+                                    <tr class="meta_record">
+                                        <td class="meta_field">全宗號：</td>
+                                        <td class="meta_value" id="fonds_number">載入中...</td>
+                                    </tr>
+                                    <tr class="meta_record">
+                                        <td class="meta_field">副全宗號：</td>
+                                        <td class="meta_value" id="sub_fonds_number">載入中...</td>
+                                    </tr>
+                                    <tr class="meta_record">
+                                        <td class="meta_field">卷號：</td>
+                                        <td class="meta_value" id="volume_number">載入中...</td>
+                                    </tr>
+                                    <tr class="meta_record">
+                                        <td class="meta_field">卷典藏號：</td>
+                                        <td class="meta_value" id="volume_collection_number">載入中...</td>
+                                    </tr>
+                                    <tr class="meta_record">
+                                        <td class="meta_field">卷名：</td>
+                                        <td class="meta_value" id="volume_name">載入中...</td>
+                                    </tr>
+                                    <tr class="meta_record">
+                                        <td class="meta_field">日期（起）：</td>
+                                        <td class="meta_value" id="start_date">載入中...</td>
+                                    </tr>
+                                    <tr class="meta_record">
+                                        <td class="meta_field">日期（迄）：</td>
+                                        <td class="meta_value" id="end_date">載入中...</td>
+                                    </tr>
+                                    <tr class="meta_record">
+                                        <td class="meta_field">關鍵詞：</td>
+                                        <td class="meta_value" id="keywords">載入中...</td>
+                                    </tr>
+                                    <tr class="meta_record">
+                                        <td class="meta_field">典藏者：</td>
+                                        <td class="meta_value" id="collector">載入中...</td>
+                                    </tr>
+                                    <tr class="meta_record">
+                                        <td class="meta_field">卷分件量：</td>
+                                        <td class="meta_value" id="total_pieces">載入中...</td>
+                                    </tr>
+                                    <tr class="meta_record">
+                                        <td class="meta_field">本頁掃描檔名：</td>
+                                        <td class="meta_value" id="image_scan_file">載入中...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            
+                            <!-- 引用資訊 -->
+                            <div class="mtblock_footer" id="reference_block">
+                                <div class="refer_header">
+                                    <span>引用資訊：</span>
+                                    <a class="option" id="act_reference_copy" title="複製參照資訊">
+                                        <i class="fa fa-clone" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                                <div class="refer_content" id="meta_reference">載入中...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 中央圖片瀏覽區域 -->
+                <div class="display_object_area">
+                    <div class="obj_display">
+                        <div class="obj_view" id="image_display">
+                            <img id="ImageObject" class="ImageObject" src="" alt="文檔影像" />
+                            <div class="loading_overlay" id="loading_overlay">
+                                <div class="loading_spinner"></div>
+                                <div class="loading_text">載入中...</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 控制面板 -->
+                        <div class="obj_bottom">
+                            <ul class="obj_option_area">
+                                <li class="obj_opt" id="objswitch">
+                                    共 <span id="img_num">0</span> 頁，
+                                    <span>前往</span>
+                                    <select id="img_jump">
+                                        <option value="">載入中...</option>
+                                    </select>
+                                </li>
+                                <li class="obj_opt" id="objscale">
+                                    <div class="opt_size_title">影像倍率</div>
+                                    <div class="object_scale_control">
+                                        <span class="page_scale">
+                                            <span class="scale_waper">
+                                                <input id="obj_size_slider" type="range" min="70" max="1000" value="100" step="10">
+                                                <span id="scale_info">x 1.0</span>
+                                            </span>
+                                        </span>
+                                    </div>
+                                </li>
+                                <li id="opt_control">
+                                    <button class="act_rotate_image" data-mode="left">
+                                        <i class="fa fa-undo" aria-hidden="true"></i> 左旋
+                                    </button>
+                                    <button class="act_rotate_image" data-mode="right">
+                                        右旋 <i class="fa fa-repeat" aria-hidden="true"></i>
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 翻頁按鈕 -->
+                        <a class="img_botton onpoj_ctrl onobj_left" id="onimg_left" title="上一頁">
+                            <i class="fa fa-chevron-left"></i>
+                        </a>
+                        <a class="img_botton onpoj_ctrl onobj_right" id="onimg_right" title="下一頁">
+                            <i class="fa fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 右側功能區域 -->
+                <div class="display_function_area">
+                    <a class="button feedback" id="user_feedback"> 
+                        <span class="mark"><i class="fa fa-exclamation-circle" aria-hidden="true"></i></span> 
+                        <span class="word">
+                            <h1>Feedback</h1>
+                            <h2>系統回報</h2>
+                        </span>
+                    </a>
+                    <hr>
+                    
+                    <a class="button print" id="act_image_print"> 
+                        <span class="mark"><i class="fa fa-print" aria-hidden="true"></i></span> 
+                        <span class="word">
+                            <h1>Printout</h1>
+                            <h2>本頁影像</h2>
+                        </span>
+                    </a>
+                    <span class="btdesc">提供列印本頁影像檔案(單頁)</span>
+                    
+                    <a class="button download" id="act_image_saved" href="" download=""> 
+                        <span class="mark"><i class="fa fa-arrow-circle-o-down" aria-hidden="true"></i></span> 
+                        <span class="word">
+                            <h1>Download</h1>
+                            <h2>下載本<i>頁</i></h2>
+                        </span>
+                    </a>
+                    <span class="btdesc">提供下載目前閱覽「單張」影像</span>
+                    
+                    <a class="button disable" id=""> 
+                        <span class="mark"><i class="fa fa-ban" aria-hidden="true"></i></span> 
+                        <span class="word">
+                            <h1>全卷影像</h1>
+                            <h2>不提供下載</h2>
+                        </span>
+                    </a>
+                    <span class="btdesc">卷層級資料不提供全卷影像下載</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 系統訊息 -->
+    <div class="system_message_area" id="system_message" style="display: none;">
+        <div class="message_block">
+            <div id="message_container">
+                <div class="msg_title"></div>
+                <div class="msg_info"></div>
+            </div>
+            <div id="area_close" onclick="hideSystemMessage()">×</div>
+        </div>
+    </div>
+    
+    <!-- 系統回報彈窗 -->
+    <div class="system_feedback_area" id="feedback_modal" style="display: none;">
+        <div class="feedback_block">
+            <div class="feedback_header">
+                <span class="fbh_title">系統回報</span>
+                <a class="fbh_option" id="act_feedback_close" title="關閉">
+                    <i class="fa fa-times"></i>
+                </a>
+            </div>
+            <div class="feedback_body">
+                <div class="fb_descrip">
+                    <div class="fbd_title">回報類型:</div>
+                    <div class="feedback_types">
+                        <label><input type="checkbox" name="fbd_type" value="資料問題">資料問題</label>
+                        <label><input type="checkbox" name="fbd_type" value="系統問題">系統問題</label>
+                        <label><input type="checkbox" name="fbd_type" value="使用問題">使用問題</label>
+                        <label><input type="checkbox" name="fbd_type" value="建議回饋">建議回饋</label>
+                        <label><input type="checkbox" name="fbd_type" value="其他">其他</label>
+                    </div>
+                    <div class="fbd_title">回報描述:</div>
+                    <textarea class="feedback_content" name="fbd_content" placeholder="請詳細描述您遇到的問題..."></textarea>
+                </div>
+            </div>
+            <div class="feedback_bottom">
+                <button class="sysbtn btn_feedback" id="act_feedback_cancel">
+                    <i class="fa fa-times" aria-hidden="true"></i> 取消
+                </button>
+                <button class="sysbtn btn_feedback" id="act_feedback_submit">
+                    <i class="fa fa-paper-plane-o" aria-hidden="true"></i> 送出
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
